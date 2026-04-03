@@ -1,0 +1,383 @@
+# 📋 CAHIER DES CHARGES
+
+## Système d'Extraction d'Images et Génération de Vidéo
+
+---
+
+## 1. PRÉSENTATION DU PROJET
+
+### 1.1 Contexte
+Développement d'une application permettant d'extraire automatiquement les images contenues dans des documents Microsoft Word (.docx) et de générer une vidéo à partir de ces images.
+
+### 1.2 Portée du projet
+- Extraction des images depuis fichiers .docx
+- Création de vidéos au format MP4
+- Interface en ligne de commande
+- Solution multiplateforme (Windows, macOS, Linux)
+
+---
+
+## 2. OBJECTIFS
+
+### 2.1 Objectifs principaux
+- ✅ Automatiser l'extraction d'images depuis .docx
+- ✅ Générer des vidéos exploitables
+- ✅ Réduire le temps de traitement manuel
+- ✅ Garantir la qualité des images extraites
+
+### 2.2 Objectifs secondaires
+-  Support des formats d'images courants
+- 🎬 Personnalisation de la durée d'affichage
+- 🔄 Gestion des erreurs robuste
+- 📁 Organisation automatique des fichiers
+
+---
+
+## 3. SPÉCIFICATIONS FONCTIONNELLES
+
+### 3.1 Fonctionnalités principales
+
+#### F1 - Extraction d'images
+| ID | Description | Priorité |
+|----|-------------|----------|
+| F1.1 | Lire un fichier .docx | Obligatoire |
+| F1.2 | Extraire toutes les images embarquées | Obligatoire |
+| F1.3 | Supporter PNG, JPG, JPEG, BMP, TIFF, WEBP | Obligatoire |
+| F1.4 | Préserver la qualité originale ou ameliore | Obligatoire |
+| F1.5 | Gérer les noms de fichiers dupliqués | Souhaitable |
+
+#### F2 - Génération de vidéo
+| ID | Description | Priorité |s
+|----|-------------|----------|
+| F2.1 | Créer un fichier MP4 | Obligatoire |
+| F2.2 | Configurer la durée par image (1-10s) | Obligatoire |
+| F2.3 | Maintenir le ratio d'aspect | Obligatoire |
+| F2.4 | Supporter différents FPS (15, 24, 30, 60) | Souhaitable |
+| F2.5 | Trier les images dans l'ordre | Obligatoire |
+
+#### F3 - Gestion des erreurs
+| ID | Description | Priorité |
+|----|-------------|----------|
+| F3.1 | Détecter fichiers corrompus | Obligatoire |
+| F3.2 | Gérer l'absence d'images | Obligatoire |
+| F3.3 | Logs d'erreurs détaillés | Obligatoire |
+| F3.4 | Messages utilisateur clairs | Obligatoire |
+
+### 3.2 Fonctionnalités avancées (Optionnelles)
+
+| ID | Fonctionnalité | Complexité |
+|----|----------------|------------|
+| FA1 | Ajout de transitions | Moyenne |
+| FA2 | Insertion de texte/titres | Moyenne |
+| FA3 | Ajout de musique de fond | Élevée |
+| FA4 | Interface graphique (GUI) | Élevée |
+| FA5 | Traitement par lots | Moyenne |
+| FA6 | Redimensionnement automatique | Faible |
+
+---
+
+## 4. SPÉCIFICATIONS TECHNIQUES
+
+### 4.1 Architecture
+
+```
+┌─────────────────┐
+│  Fichier .docx  │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Extracteur     │
+│  d'images       │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Dossier        │
+│  temporaire     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Générateur     │
+│  de vidéo       │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Fichier .mp4   │
+└─────────────────┘
+```
+
+### 4.2 Technologies requises
+
+| Composant | Technologie | Version |
+|-----------|-------------|---------|
+| Langage | Python | 3.8+ |
+| Traitement vidéo | OpenCV | 4.5+ |
+| Manipulation DOCX | python-docx / zipfile | Natif |
+| Système de fichiers | OS natif | - |
+
+### 4.3 Dependencies
+
+```python
+# requirements.txt
+opencv-python>=4.5.0
+# python-docx (optionnel, zipfile suffit)
+```
+
+### 4.4 Formats supportés
+
+**Entrée :**
+- `.docx` (Microsoft Word 2007+)
+
+**Images :**
+- PNG, JPG, JPEG, BMP, TIFF, WEBP
+
+**Sortie :**
+- MP4 (codec H.264/AVC)
+- Résolution : Identique à l'image source ou uniforme
+
+---
+
+## 5. CONTRAINTES
+
+### 5.1 Contraintes techniques
+
+| Type | Contrainte |
+|------|------------|
+| Performance | Traitement < 30s pour 50 images |
+| Mémoire | RAM < 512MB pour usage standard |
+| Stockage | Espace temporaire = taille images + vidéo |
+| Compatibilité | Windows 10+, macOS 10.14+, Linux Ubuntu 18.04+ |
+
+### 5.2 Contraintes fonctionnelles
+
+- ❌ Pas de modification des images originales
+- ❌ Pas de suppression automatique des fichiers temporaires (option configurable)
+- ✅ Préservation des métadonnées si possible
+- ✅ Gestion des caractères spéciaux dans les noms
+
+### 5.3 Contraintes légales
+
+- Respect des droits d'auteur des images
+- Usage personnel/professionnel autorisé
+- Distribution du code sous licence MIT/Apache 2.0
+
+---
+
+## 6. LIVRABLES
+
+### 6.1 Code source
+
+| Fichier | Description |
+|---------|-------------|
+| `docx_to_video.py` | Script principal |
+| `requirements.txt` | Dépendances Python |
+| `README.md` | Documentation utilisateur |
+| `config.py` | Fichier de configuration |
+| `utils/` | Module utilitaires |
+| `tests/` | Tests unitaires |
+
+### 6.2 Documentation
+
+- 📖 Guide d'installation
+- 📖 Manuel d'utilisation
+- 📖 FAQ & Dépannage
+- 📖 Exemples d'utilisation
+
+### 6.3 Packages
+
+- Archive ZIP du projet complet
+- Script exécutable (optionnel via PyInstaller)
+
+---
+
+## 7. PLANNING PRÉVISIONNEL
+
+### Phase 1 : Développement de base (Semaine 1-2)
+
+| Tâche | Durée | Jours |
+|-------|-------|-------|
+| Analyse & conception | 2 jours | J1-J2 |
+| Extraction d'images | 3 jours | J3-J5 |
+| Génération vidéo basique | 3 jours | J6-J8 |
+| Tests unitaires | 2 jours | J9-J10 |
+
+### Phase 2 : Améliorations (Semaine 3)
+
+| Tâche | Durée | Jours |
+|-------|-------|-------|
+| Gestion des erreurs | 2 jours | J11-J12 |
+| Optimisation performances | 2 jours | J13-J14 |
+| Documentation | 1 jour | J15 |
+
+### Phase 3 : Finalisation (Semaine 4)
+
+| Tâche | Durée | Jours |
+|-------|-------|-------|
+| Tests intégration | 2 jours | J16-J17 |
+| Corrections bugs | 2 jours | J18-J19 |
+| Livraison | 1 jour | J20 |
+
+**Durée totale estimée : 4 semaines (20 jours ouvrés)**
+
+---
+
+## 8. BUDGET ESTIMATIF
+
+### Ressources humaines
+
+| Profil | Taux journalier | Jours | Total |
+|--------|-----------------|-------|-------|
+| Développeur Python | 400€ | 15 | 6 000€ |
+| Chef de projet | 500€ | 3 | 1 500€ |
+| Testeur QA | 350€ | 2 | 700€ |
+
+### Ressources techniques
+
+| Poste | Coût |
+|-------|------|
+| Environnement de dev | 0€ (open source) |
+| Hébergement code (GitHub) | 0€ |
+| Tests sur multiples OS | 0€ (machines existantes) |
+
+**Total estimé : 8 200€ HT**
+
+---
+
+## 9. GESTION DES RISQUES
+
+| Risque | Probabilité | Impact | Mitigation |
+|--------|-------------|--------|------------|
+| Format .docx non standard | Moyenne | Élevé | Utiliser zipfile natif + tests variés |
+| Codec vidéo incompatible | Faible | Moyen | Tester sur 3 OS, fallback codec |
+| Performance insuffisante | Faible | Faible | Optimisation OpenCV, traitement batch |
+| Images corrompues | Moyenne | Faible | Skip images + logs + continue |
+| Mémoire insuffisante | Faible | Moyen | Traitement image par image |
+
+---
+
+## 10. CRITÈRES D'ACCEPTATION
+
+### 10.1 Critères obligatoires
+
+✅ **CA1** : Extraction de 100% des images d'un .docx standard  
+✅ **CA2** : Création d'un fichier MP4 lisible sur VLC/Windows Media Player  
+✅ **CA3** : Respect de la durée configurée par image (±0.1s)  
+✅ **CA4** : Gestion propre des erreurs (pas de crash)  
+✅ **CA5** : Documentation complète fournie  
+
+### 10.2 Critères de qualité
+
+✅ **CQ1** : Code commenté et structuré (PEP8)  
+✅ **CQ2** : Temps de traitement < 30s pour 50 images HD  
+✅ **CQ3** : Consommation RAM < 512MB  
+✅ **CQ4** : Compatibilité Windows/macOS/Linux validée  
+✅ **CQ5** : Tests unitaires > 80% de couverture  
+
+### 10.3 Tests de validation
+
+| Test | Résultat attendu |
+|------|------------------|
+| Docx avec 1 image | Vidéo de 2s (par défaut) |
+| Docx avec 10 images | Vidéo de 20s |
+| Docx sans images | Message d'erreur clair |
+| Fichier non .docx | Rejet avec message |
+| Images de tailles différentes | Vidéo avec taille uniforme |
+
+---
+
+## 11. MAINTENANCE & SUPPORT
+
+### 11.1 Maintenance corrective
+- Correction bugs critiques : 48h
+- Correction bugs mineurs : 1 semaine
+
+### 11.2 Maintenance évolutive
+- Nouvelles fonctionnalités : Sur devis
+- Mises à jour dépendances : Trimestriel
+
+### 11.3 Support
+- Email : support@exemple.com
+- Documentation en ligne
+- GitHub Issues pour bugs
+
+---
+
+## 12. ANNEXES
+
+### Annexe A : Exemple de configuration
+
+```python
+# config.py
+CONFIG = {
+    "duree_par_image": 2.0,      # secondes
+    "fps": 30,                    # frames par seconde
+    "codec": "mp4v",              # ou 'avc1' pour macOS
+    "qualite_video": "high",      # low/medium/high
+    "supprimer_temp": False,      # garder/supprimer images extraites
+    "redimensionner": None,       # (largeur, hauteur) ou None
+}
+```
+
+### Annexe B : Structure de projet recommandée
+
+```
+docx_video_converter/
+├── src/
+│   ├── __init__.py
+│   ├── extractor.py
+│   ├── video_generator.py
+│   └── utils.py
+├── tests/
+│   ├── test_extractor.py
+│   └── test_generator.py
+├── docs/
+│   ├── installation.md
+│   └── usage.md
+├── examples/
+│   └── sample.docx
+├── requirements.txt
+├── setup.py
+└── README.md
+```
+
+### Annexe C : Checklist de recette
+
+- [ ] Installation testée sur Windows
+- [ ] Installation testée sur macOS
+- [ ] Installation testée sur Linux
+- [ ] Extraction 1 image OK
+- [ ] Extraction 100 images OK
+- [ ] Vidéo lisible sur VLC
+- [ ] Vidéo lisible sur navigateur
+- [ ] Gestion erreur fichier corrompu
+- [ ] Gestion erreur absence images
+- [ ] Documentation complète
+- [ ] Code review effectuée
+
+---
+
+## 13. VALIDATION
+
+**Fait à** : ____________________  
+**Le** : ____________________  
+
+### Signatures
+
+**Client**  
+Nom : ____________________  
+Signature : ____________________  
+
+**Prestataire**  
+Nom : ____________________  
+Signature : ____________________  
+
+---
+
+*Document version 1.0 - Date de création : $(date)*
+
+---
+
+Souhaitez-vous que j'ajoute des sections spécifiques ou que j'adapte certaines parties (budget, planning, fonctionnalités) ?
